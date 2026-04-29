@@ -1,0 +1,33 @@
+<section class="form-card">
+  <h2>Add New Photo</h2>
+  <form class="form-row" (ngSubmit)="submit()">
+    <div class="form-group">
+      <label for="photo-url">Image URL</label>
+      <input
+        id="photo-url"
+        type="url"
+        name="url"
+        placeholder="https://example.com/photo.jpg"
+        [(ngModel)]="url"
+        required
+        autocomplete="off"
+      />
+    </div>
+    <div class="form-group">
+      <label for="photo-title">Title</label>
+      <input
+        id="photo-title"
+        type="text"
+        name="title"
+        placeholder="My photo"
+        [(ngModel)]="title"
+        required
+        maxlength="60"
+        autocomplete="off"
+      />
+    </div>
+    <button class="btn-submit" type="submit" [disabled]="!url.trim() || !title.trim()">
+      Add Photo
+    </button>
+  </form>
+</section>

@@ -1,0 +1,41 @@
+<article class="card">
+  <div class="card-image">
+    @if (!imgError()) {
+      <img
+        [src]="photo().url"
+        [alt]="photo().title"
+        loading="lazy"
+        (error)="onImgError()"
+      />
+    } @else {
+      <div class="img-placeholder">
+        <span class="placeholder-icon"><i class="fa-regular fa-image"></i></span>
+        <span>Image unavailable</span>
+      </div>
+    }
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title" [title]="photo().title">{{ photo().title }}</h3>
+    <div class="card-actions">
+      <button
+        class="btn-like"
+        type="button"
+        [class.has-likes]="photo().likes > 0"
+        [attr.aria-label]="'Like ' + photo().title"
+        (click)="liked.emit(photo().id)"
+      >
+        <i class="fa-solid fa-heart heart"></i>
+        <span>{{ photo().likes }}</span>
+      </button>
+      <button
+        class="btn-delete"
+        type="button"
+        [attr.aria-label]="'Delete ' + photo().title"
+        (click)="deleted.emit(photo().id)"
+      >
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  </div>
+</article>
